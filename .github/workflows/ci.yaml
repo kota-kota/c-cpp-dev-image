@@ -33,9 +33,10 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/c-cpp-dev
           tags: |
+            type=ref,event=branch
             type=semver,pattern={{raw}}
           flavor: |
-            latest=auto
+            latest=${{ github.ref == 'refs/heads/main' }}
 
       - name: Build and Push
         uses: docker/build-push-action@v4
