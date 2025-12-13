@@ -33,7 +33,7 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/c-cpp-dev
           tags: |
-            type=schedule,pattern={{date 'YYYYMMDD' tz='Asia/Tokyo'}}
+            type=semver,pattern={{raw}}
           flavor: |
             latest=auto
 
