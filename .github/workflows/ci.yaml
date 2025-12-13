@@ -35,7 +35,7 @@ jobs:
           tags: |
             type=schedule,pattern={{date 'YYYYMMDD' tz='Asia/Tokyo'}}
           flavor: |
-            latest
+            latest=auto
 
       - name: Build and Push
         uses: docker/build-push-action@v4
